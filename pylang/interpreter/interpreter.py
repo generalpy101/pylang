@@ -9,7 +9,7 @@ from interpreter.pylang_function import PylangFunction
 from interpreter.pylang_instance import PylangInstance
 from lexer.token_type import TokenType
 from lexer.tokens import Token
-from stdlib.builtins import ClockCallable
+from stdlib.builtins import register_builtins
 from utils.errors import (Break, Continue, ErrorType, InterpreterRuntimeError,
                           Return)
 from utils.logger import Logger
@@ -21,7 +21,8 @@ class Interpreter(ExprVisitor, StmtVisitor):
         self.environment: Environment = self.globals
         self.locals: Dict[Token, int] = {}
 
-        self.globals.define("clock", ClockCallable())
+        # Register all built-ins
+        register_builtins(self)
 
     def interpret(self, stmts: List[Stmt]) -> None:
         _execute = self._execute

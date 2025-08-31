@@ -1,0 +1,48 @@
+// Example showing how to use file operations in pylang
+
+// Function-based approach
+print("--- Using built-in file functions ---");
+
+// Check if a file exists
+print("Does example.txt exist? " + file_exists("example.txt"));
+
+// Write to a file
+write_file("example.txt", "Hello from pylang!");
+print("File created.");
+
+// Read from a file
+var content = read_file("example.txt");
+print("File content: " + content);
+
+// List directory contents
+print("Directory contents:");
+var files = list_dir();
+print("Number of files: " + len(files));
+
+// Class-based approach
+print("\n--- Using File class ---");
+
+// Create a file using the File class
+var file = File("class_example.txt", "w");
+file.write("This is written using the File class.");
+file.close();
+print("File created using class.");
+
+// Read the file back
+var reader = File("class_example.txt", "r");
+print("File content: " + reader.read());
+reader.close();
+
+// Reading lines
+var lines_file = File("multiline.txt", "w");
+lines_file.write("Line 1\nLine 2\nLine 3\nLine 4");
+lines_file.close();
+
+var reader = File("multiline.txt", "r");
+print("\nReading lines one by one:");
+var line = reader.readline();
+while (line != "") {
+  print("> " + line);
+  line = reader.readline();
+}
+reader.close();
